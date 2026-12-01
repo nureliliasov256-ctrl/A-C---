@@ -1,0 +1,724 @@
+
+/* =====================================
+   АРНАС & КАДИЧА — BLUE WEDDING DESIGN
+   ===================================== */
+
+:root {
+    --ink: #263747;
+    --muted: #71808d;
+    --blue: #6f91ad;
+    --blue-dark: #456783;
+    --blue-pale: #e7eff5;
+    --blue-light: #f1f6f9;
+    --cream: #fffefa;
+    --line: #d4e0e8;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    height: 100%;
+    scroll-behavior: smooth;
+}
+
+body {
+    background: #e8edf1;
+    color: var(--ink);
+    font-family: 'Cormorant Garamond', serif;
+    min-height: 100vh;
+    overflow: hidden;
+    padding: 10px;
+}
+
+/* ===== НЕГИЗГИ САЙТ ===== */
+
+.invitation {
+    position: relative;
+    width: 100%;
+    max-width: 400px;
+    height: calc(100vh - 20px);
+    margin: 0 auto;
+    background: var(--cream);
+    border: 1px solid var(--line);
+    box-shadow: 0 12px 38px rgba(42, 68, 88, .12);
+    overflow-x: hidden;
+    overflow-y: auto;
+    scroll-behavior: smooth;
+    overscroll-behavior: contain;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: thin;
+    scrollbar-color: var(--blue) var(--cream);
+}
+
+/* ===== КӨК ГҮЛДӨР ===== */
+
+.invitation::before {
+    content: "✿";
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    color: #91aec5;
+    font-size: 42px;
+    opacity: .65;
+    z-index: 5;
+    pointer-events: none;
+    animation: flowerRotate 12s linear infinite;
+}
+
+.invitation::after {
+    content: "❀";
+    position: absolute;
+    top: 650px;
+    left: -12px;
+    color: #91aec5;
+    font-size: 55px;
+    opacity: .5;
+    pointer-events: none;
+    animation: flowerFloat 5s ease-in-out infinite;
+}
+
+@keyframes flowerRotate {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+
+@keyframes flowerFloat {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-12px); }
+}
+
+/* ===== COVER ===== */
+
+.cover {
+    min-height: min(calc(100vh - 20px), 700px);
+    padding: 35px 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    background:
+        radial-gradient(circle at 5% 10%, #e4eff6 0, transparent 30%),
+        radial-gradient(circle at 95% 90%, #e8f0f6 0, transparent 30%),
+        var(--cream);
+}
+
+.cover-grid {
+    display: grid;
+    grid-template-columns: 30% 70%;
+    align-items: center;
+}
+
+.date {
+    font-size: 65px;
+    font-weight: 300;
+    text-align: center;
+    line-height: 1;
+    color: var(--blue-dark);
+}
+
+.date span {
+    display: block;
+}
+
+.date i {
+    display: block;
+    width: 1px;
+    height: 75px;
+    margin: 20px auto 0;
+    background: var(--blue);
+}
+
+.main-photo {
+    height: min(88vw, 360px);
+    overflow: hidden;
+    background: #e4edf4;
+}
+
+.main-photo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    animation: photoZoom 1.5s ease both;
+}
+
+@keyframes photoZoom {
+    from { transform: scale(1.12); }
+    to { transform: scale(1); }
+}
+
+/* ===== АТТАР ===== */
+
+.names {
+    display: flex;
+    flex-direction: column;
+    margin: 35px 0 0 7%;
+    font-size: 80px;
+    line-height: .8;
+    font-weight: 300;
+    color: var(--ink);
+}
+
+.names b {
+    font-family: 'Great Vibes', cursive;
+    margin-left: 25%;
+    font-size: 65px;
+    font-weight: 400;
+    color: var(--blue);
+}
+
+.names span:last-child {
+    margin-left: 18%;
+}
+
+.subtitle,
+.small-title {
+    text-align: center;
+    font-size: 11px;
+    letter-spacing: 3px;
+    color: var(--blue-dark);
+}
+
+.subtitle {
+    margin-top: 35px;
+}
+
+.scroll {
+    text-align: center;
+    margin-top: 30px;
+    color: var(--blue-dark);
+    text-decoration: none;
+    font-size: 12px;
+    letter-spacing: 2px;
+}
+
+/* ===== НЕГИЗГИ БӨЛҮМДӨР ===== */
+
+.welcome,
+.location,
+.program,
+.dress,
+.rsvp {
+    padding: 35px 20px;
+    text-align: center;
+}
+
+h1 {
+    font-size: clamp(31px, 7.5vw, 40px);
+    font-weight: 400;
+    margin: 12px 0;
+    letter-spacing: .02em;
+    text-transform: uppercase;
+    color: var(--ink);
+}
+
+.description {
+    font-size: 18px;
+    line-height: 1.45;
+    max-width: 360px;
+    margin: auto;
+    color: #536574;
+}
+
+.ornament {
+    font-size: 45px;
+    margin: 18px;
+    color: var(--blue);
+}
+
+.script {
+    font-family: 'Great Vibes', cursive;
+    font-size: 40px;
+    color: var(--blue-dark);
+}
+
+.welcome h2,
+footer h2 {
+    font-size: 30px;
+    font-weight: 300;
+    color: var(--ink);
+}
+
+/* ===== КАЛЕНДАРЬ ===== */
+
+.calendar {
+    border-top: 1px solid #9fb6c8;
+    border-bottom: 1px solid #9fb6c8;
+    width: 190px;
+    margin: 22px auto 0;
+    padding: 12px 20px;
+}
+
+.calendar strong {
+    display: block;
+    font-size: 54px;
+    font-weight: 300;
+    color: var(--blue-dark);
+}
+
+.calendar small {
+    letter-spacing: 3px;
+    color: var(--muted);
+}
+
+/* ===== COUNTDOWN ===== */
+
+.countdown {
+    padding: 35px 16px;
+    text-align: center;
+    background: var(--blue-light);
+}
+
+.countdown h1 {
+    max-width: 430px;
+    margin: 10px auto 16px;
+    font-size: clamp(30px, 7.5vw, 40px);
+}
+
+.countdown-content {
+    display: grid;
+    grid-template-columns: minmax(0, 2fr) minmax(84px, .72fr);
+    align-items: center;
+    gap: 12px;
+    max-width: 440px;
+    margin: 0 auto;
+}
+
+.countdown-photo {
+    display: block;
+    width: 100%;
+    height: 100%;
+    min-height: 300px;
+    object-fit: cover;
+}
+
+.countdown-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 7px;
+    justify-items: center;
+}
+
+.countdown-unit {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 3px;
+}
+
+.countdown-unit strong {
+    width: clamp(42px, 11vw, 52px);
+    height: clamp(42px, 11vw, 52px);
+    display: grid;
+    place-items: center;
+    border: 1px solid var(--blue);
+    border-radius: 50%;
+    font-size: clamp(20px, 5vw, 24px);
+    font-weight: 400;
+    color: var(--blue-dark);
+    font-variant-numeric: tabular-nums;
+}
+
+.countdown-unit span {
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.countdown-message {
+    margin-top: 24px;
+    color: var(--blue-dark);
+    font-size: 20px;
+}
+
+/* ===== ГАЛЕРЕЯ ===== */
+
+.photo-gallery {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+    padding: 15px 16px;
+    background: var(--blue-light);
+}
+
+.photo-gallery img {
+    display: block;
+    width: 100%;
+    aspect-ratio: .78;
+    height: auto;
+    object-fit: cover;
+}
+
+/* ===== ДАРЕК ===== */
+
+.location {
+    background: #eaf1f6;
+    text-align: left;
+}
+
+.location h1 {
+    margin: 0 0 14px;
+    font-size: clamp(25px, 6.4vw, 34px);
+}
+
+.location-details {
+    margin-left: 2px;
+    padding-left: 18px;
+    border-left: 2px solid #9bb5c9;
+}
+
+.location-details p {
+    margin: 6px 0;
+    font-size: 16px;
+    line-height: 1.4;
+}
+
+.location-details h2 {
+    margin-top: 8px;
+    font-size: clamp(24px, 7vw, 34px);
+    font-weight: 400;
+    white-space: nowrap;
+    color: var(--blue-dark);
+}
+
+.location-details .restaurant-type {
+    margin-top: 2px;
+    letter-spacing: 1px;
+}
+
+.map-link {
+    display: inline-block;
+    margin-top: 12px;
+    padding: 11px 14px;
+    background: var(--blue-dark);
+    text-decoration: none;
+    color: white;
+    font-size: 18px;
+    letter-spacing: 1px;
+    transition: .3s;
+}
+
+.map-link:hover {
+    background: var(--ink);
+    transform: translateY(-3px);
+}
+
+.location-details .map-note {
+    max-width: 290px;
+    margin-top: 7px;
+    font-size: 14px;
+}
+
+/* ===== ТАЙМИНГ ===== */
+
+.program {
+    padding: 24px 20px;
+}
+
+.program h1 {
+    margin: 0 0 4px;
+}
+
+.event {
+    max-width: 320px;
+    margin: 0 auto;
+    padding: 3px 0;
+    text-align: left;
+}
+
+.event b {
+    display: block;
+    margin-bottom: 3px;
+    text-align: center;
+    font-size: 50px;
+    line-height: 1;
+    font-weight: 400;
+    color: var(--blue-dark);
+}
+
+.event-title {
+    display: block;
+    font-size: 15px;
+    letter-spacing: .5px;
+}
+
+.event p {
+    margin-top: 4px;
+    color: #62717e;
+    font-size: 15px;
+    line-height: 1.25;
+}
+
+.event-divider {
+    width: 44px;
+    height: 1px;
+    margin: 0 auto;
+    background: var(--blue);
+}
+
+/* ===== ДРЕСС-КОД ===== */
+
+.dress {
+    background: #eaf1f6;
+}
+
+.colors {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    margin-top: 20px;
+}
+
+.colors span {
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+    background: #fff;
+    border: 1px solid #b9c9d5;
+}
+
+.colors span:nth-child(2) {
+    background: #dce8f0;
+}
+
+.colors span:nth-child(3) {
+    background: #829caf;
+}
+
+.colors span:nth-child(4) {
+    background: #263747;
+}
+
+/* ===== RSVP ФОРМА ===== */
+
+.rsvp {
+    background: var(--cream);
+}
+
+.rsvp form {
+    max-width: 350px;
+    margin: 20px auto;
+}
+
+.rsvp input,
+.rsvp select {
+    display: block;
+    width: 100%;
+    padding: 12px 8px;
+    margin: 10px 0;
+    border: 1px solid #c9d7e1;
+    background: #f8fbfd;
+    color: var(--ink);
+    font: 18px 'Cormorant Garamond', serif;
+    outline: none;
+}
+
+.rsvp input:focus,
+.rsvp select:focus {
+    border-color: var(--blue-dark);
+}
+
+.rsvp button {
+    width: 100%;
+    padding: 13px;
+    border: none;
+    background: var(--blue-dark);
+    color: white;
+    letter-spacing: 2px;
+    cursor: pointer;
+    transition: .3s;
+}
+
+.rsvp button:hover {
+    background: var(--ink);
+}
+
+.rsvp-success {
+    margin-top: 18px;
+    color: #5f866c;
+    font-size: 17px;
+}
+
+/* ===== МУЗЫКА ===== */
+
+.music-note {
+    padding: 15px;
+    text-align: center;
+    background: var(--blue-light);
+}
+
+.music-toggle {
+    padding: 10px 18px;
+    border: 1px solid var(--blue);
+    background: transparent;
+    color: var(--blue-dark);
+    font: 16px 'Cormorant Garamond', serif;
+    cursor: pointer;
+}
+
+.music-note p {
+    color: var(--muted);
+    font-size: 13px;
+    margin-top: 6px;
+}
+
+/* ===== SUCCESS MODAL ===== */
+
+.success-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    display: grid;
+    place-items: center;
+    padding: 20px;
+    background: rgba(38, 55, 71, .45);
+}
+
+.success-modal[hidden] {
+    display: none;
+}
+
+.success-modal__card {
+    width: min(320px, 100%);
+    padding: 34px 24px 24px;
+    text-align: center;
+    background: var(--cream);
+    border: 1px solid var(--line);
+    box-shadow: 0 18px 50px rgba(38, 55, 71, .2);
+    animation: modalAppear .3s ease both;
+}
+
+@keyframes modalAppear {
+    from {
+        opacity: 0;
+        transform: translateY(15px) scale(.95);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+.success-modal__icon {
+    width: 72px;
+    height: 72px;
+    margin: 0 auto 18px;
+    display: grid;
+    place-items: center;
+    border: 1px solid #83a58e;
+    border-radius: 50%;
+    color: #5f866c;
+    font-size: 42px;
+}
+
+.success-modal__card h2 {
+    font-size: 34px;
+    font-weight: 300;
+}
+
+.success-modal__card p {
+    margin: 8px 0 22px;
+    color: var(--muted);
+    font-size: 18px;
+}
+
+.success-modal__card button {
+    width: 100%;
+    padding: 14px;
+    border: none;
+    background: var(--blue-dark);
+    color: #fff;
+    letter-spacing: 2px;
+    cursor: pointer;
+}
+
+/* ===== FOOTER ===== */
+
+footer {
+    text-align: center;
+    padding: 35px 20px;
+    background: var(--blue-light);
+}
+
+footer h2 {
+    font-size: 30px;
+}
+
+footer small {
+    display: block;
+    margin-top: 20px;
+    letter-spacing: 3px;
+    color: var(--muted);
+}
+
+footer .script {
+    color: var(--blue-dark);
+}
+
+/* ===== АНИМАЦИЯ БӨЛҮМДӨР ===== */
+
+.reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition:
+        opacity .8s ease,
+        transform .8s ease;
+}
+
+.reveal.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* ===== КИЧИНЕКЕЙ ЭКРАН ===== */
+
+@media(max-width: 380px) {
+    body {
+        padding: 0;
+    }
+
+    .invitation {
+        border: none;
+    }
+
+    .names {
+        font-size: 65px;
+    }
+
+    .main-photo {
+        height: min(88vw, 320px);
+    }
+
+    .countdown {
+        padding: 26px 12px;
+    }
+
+    .countdown-content {
+        grid-template-columns: minmax(0, 1.7fr) minmax(78px, .72fr);
+        gap: 8px;
+    }
+
+    .countdown-photo {
+        min-height: 250px;
+    }
+}
+
+/* ===== КЫЙМЫЛДЫ АЗАЙТУУ ===== */
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: .01ms !important;
+        transition-duration: .01ms !important;
+        scroll-behavior: auto !important;
+    }
+
+    .reveal {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+

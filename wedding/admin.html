@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Админ-панель | Алия & Айбек</title>
+    <link rel="stylesheet" href="admin.css">
+</head>
+<body>
+    <main class="admin">
+        <header>
+            <p>Алия & Айбек</p>
+            <div class="admin-title">
+                <h1>Ответы гостей</h1>
+                <span id="new-response-badge" class="new-response-badge" hidden>Новый ответ</span>
+            </div>
+        </header>
+
+        <section class="stats" aria-label="Статистика ответов">
+            <article>
+                <strong id="total-guests">0</strong>
+                <span>Всего придёт</span>
+            </article>
+            <article>
+                <strong id="accepted-count">0</strong>
+                <span>Примут приглашение</span>
+            </article>
+            <article>
+                <strong id="declined-count">0</strong>
+                <span>Не смогут прийти</span>
+            </article>
+        </section>
+
+        <section class="toolbar">
+            <input id="search" type="search" placeholder="Поиск по имени">
+            <button id="export-csv" type="button">Скачать CSV</button>
+            <button id="clear-entries" class="danger" type="button">Очистить ответы</button>
+        </section>
+
+        <section class="table-wrap">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Имя</th>
+                        <th>Ответ</th>
+                        <th>Гостей</th>
+                        <th>Дата</th>
+                        <th></th>
+                    </tr>
+                </thead>
+                <tbody id="entries"></tbody>
+            </table>
+        </section>
+    </main>
+    <script src="admin.js"></script>
+</body>
+</html>
